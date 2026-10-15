@@ -15,14 +15,16 @@
     "lint:lock-file": "lockfile-lint",
     "pkg:publish": "semantic-release --no-ci",
     "pkg:publish-test": "semantic-release --dry-run",
-    "pkg:purge": "rm -rf lib .coverage .cache node_modules",
+    "pkg:clean": "rm -rf lib .coverage .cache .*-cache test-sources/**/*.temporary-generated.tmp.ts",
+    "pkg:purge": "npm run pkg:clean && rm -rf node_modules",
+    "pkg:audit": "npm audit --omit=dev --audit-level=critical",
     "prepare": "husky && (cp node_modules/@tsofist/web-buddy/.editorconfig \"$INIT_CWD\" || true)",
     "test": "NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" jest",
     "test:cov": "jest --coverage",
     "test:watch": "jest --watch"
   },
   "dependencies": {
-    "@faker-js/faker": "^9.9.0",
+    "@faker-js/faker": "^10.6.0",
     "@tsofist/stem": "^10.4.1",
     "@ungap/structured-clone": "^1.4.0",
     "ajv": "^8.20.0",
@@ -30,6 +32,7 @@
     "json-schema": "^0.4.0",
     "json-schema-faker": "~0.5.9",
     "jsonpath-plus": "^10.4.0",
+    "load-esm": "^1.0.3",
     "ts-json-schema-generator": "~2.3.0",
     "tslib": "^2.8.1"
   },

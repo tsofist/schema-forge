@@ -1,4 +1,4 @@
-import { Faker, allLocales, HelpersModule } from '@faker-js/faker';
+import type { Faker, allLocales, HelpersModule } from '@faker-js/faker';
 import type { ArrayMay } from '@tsofist/stem';
 import { JSONSchemaFaker, type JSONSchemaFakerOptions } from 'json-schema-faker';
 import type { SchemaForgeRegistry } from '../schema-registry/types';

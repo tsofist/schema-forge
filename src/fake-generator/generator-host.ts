@@ -1,6 +1,7 @@
-import { allLocales, Faker } from '@faker-js/faker';
 import { asArray } from '@tsofist/stem/lib/as-array';
+import { raise } from '@tsofist/stem/lib/error';
 import { JSONSchemaFaker } from 'json-schema-faker';
+import { loadEsm } from 'load-esm';
 import { SFG_EXTRA_TAGS } from '../schema-generator/types';
 import type { SchemaForgeRegistry } from '../schema-registry/types';
 import { EmbeddedFakerModules } from './modules';
@@ -13,10 +14,10 @@ export function createFakeGeneratorHost(
     const rebuild = (): FakeGeneratorHost => {
         const schemaRegistry = source;
 
-        const faker = new Faker({
+        const faker = new FakerJS.Faker({
             locale: asArray<FakeGeneratorLocaleName>(
                 options.locale || ['en' satisfies FakeGeneratorLocaleName],
-            ).map((name) => allLocales[name]),
+            ).map((name) => FakerJS.allLocales[name]),
         });
 
         const generator = JSONSchemaFaker.extend('faker', () => {
@@ -71,3 +72,28 @@ function proxyFakerDateModule<T extends object>(obj: T): T {
         },
     });
 }
+
+const FakerJS = (() => {
+    type M = typeof import('@faker-js/faker');
+
+    let module: M;
+    const libName = '@faker-js/faker';
+
+    void loadEsm<M>(libName).then((mod) => {
+        module = mod;
+    });
+
+    return {
+        get module() {
+            return module || raise(`${libName} not loaded yet`);
+        },
+
+        get Faker() {
+            return this.module.Faker;
+        },
+
+        get allLocales() {
+            return this.module.allLocales;
+        },
+    };
+})();
