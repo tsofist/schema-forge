@@ -187,17 +187,18 @@ export async function generateSchemaByDraftTypes(
                 delete defs[name];
 
                 // rename references, the merged-away ones included
-                const targets: { $ref: string }[] = JSONPath({
+                const targets = JSONPath({
                     path: `$..[?(@ && @.$ref == "#/definitions/${escapeDefinitionNameForJSONPath(name)}")]`,
                     json: result,
                     eval: 'safe',
-                });
-                targets?.forEach((item) => {
+                }) as { $ref: string }[];
+
+                for (const item of targets) {
                     item.$ref = item.$ref.replace(
                         `#/definitions/${name}`,
                         `#/definitions/${shortName}`,
                     );
-                });
+                }
             }
         }
     }
