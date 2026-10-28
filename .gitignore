@@ -15,3 +15,5 @@
 *.tmp.*
 *.private.*
 *generated.tmp.ts
+
+*.tgz

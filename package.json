@@ -70,45 +70,10 @@
   "engines": {
     "node": ">=22.12"
   },
-  "jest": {
-    "cacheDirectory": ".cache",
-    "collectCoverageFrom": [
-      "**/*.(t|j)s"
-    ],
-    "coverageDirectory": ".coverage",
-    "coveragePathIgnorePatterns": [
-      "types.ts"
-    ],
-    "moduleDirectories": [
-      "node_modules"
-    ],
-    "moduleNameMapper": {},
-    "prettierPath": null,
-    "roots": [
-      "src",
-      "test-sources"
-    ],
-    "setupFiles": [],
-    "testEnvironment": "node",
-    "testRegex": ".*\\.spec\\.ts$",
-    "testTimeout": 10000,
-    "transform": {
-      "^.+\\.ts$": [
-        "ts-jest",
-        {
-          "tsconfig": "tsconfig.build-test.json",
-          "useESM": true
-        }
-      ]
-    },
-    "transformIgnorePatterns": [
-      "node_modules"
-    ]
-  },
   "files": [
-    "README.md",
-    "LICENSE",
-    "lib",
+    "/README.md",
+    "/LICENSE",
+    "/lib",
     "!*.internals.*",
     "!*.private.*",
     "!*.tmp.*"
