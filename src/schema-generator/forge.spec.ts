@@ -20,8 +20,6 @@ import type { ForgeSchemaOptions, ForgeSchemaResult } from '../types';
 import { forgeSchema } from './forge';
 import { shrinkDefinitionName, shrinkDefinitionNameStable } from './shrink-definition-name';
 
-/* eslint-disable @typescript-eslint/no-unsafe-enum-assignment */
-
 describe('validator for a11', () => {
     const outputSchemaFile = './a11.generated.schema.tmp.json';
     const outputSchemaMetadataFile = './a11.generated.definitions.tmp.json';
